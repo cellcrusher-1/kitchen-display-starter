@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#000000">
+<title>Kitchen</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="stylesheet" href="/app.css">
+<script src="/config.js"></script>
+<script src="/app.js" defer></script>
+</head>
+<body>
+<section id="day" class="screen">
+  <header class="bar">
+    <div class="clock"><span id="clock">--:--</span> <span id="date" class="date"></span></div>
+    <div class="weather" id="weather"></div>
+    <button type="button" class="timerbtn" id="timerbtn">Timer</button>
+  </header>
+  <div id="stale" class="stale" hidden></div>
+  <div id="wgrid" class="wgrid"><p class="muted big">Loading the calendar…</p></div>
+  <footer class="foot" id="legend"></footer>
+</section>
+
+<section id="timer" class="modal" role="dialog" aria-modal="true" aria-labelledby="timertitle" hidden>
+  <div class="tpanel">
+    <header class="thead"><h1 id="timertitle">Timer</h1><button id="timerclose" class="tclose" type="button">Close</button></header>
+    <div class="timerset">
+      <button id="timerminus" class="tadj" type="button" aria-label="Less time">−</button>
+      <div id="timerleft" class="timerleft">20:00</div>
+      <button id="timerplus" class="tadj" type="button" aria-label="More time">+</button>
+    </div>
+    <div class="timerbtns">
+      <button id="timerstart" class="tgo" type="button">Start</button>
+      <button id="timerstop" class="tstop" type="button" hidden>Stop timer</button>
+    </div>
+    <p id="timerhint" class="thint">Set the time with − and +, then tap Start.</p>
+  </div>
+</section>
+
+<section id="ring" class="ring" role="alertdialog" aria-labelledby="ringtitle" hidden>
+  <h1 id="ringtitle">Time's up</h1>
+  <p>Tap anywhere to stop</p>
+</section>
+
+<section id="night" class="screen night" hidden>
+  <div id="nclock" class="nclock"></div>
+  <div class="nhint">Tap to wake for a minute</div>
+</section>
+
+<section id="out" class="screen out" hidden>
+  <h1>This screen needs its key</h1>
+  <p>Open the page once with ?key= and your ACCESS_KEY at the end of the address. The screen remembers it after that.</p>
+</section>
+</body>
+</html>

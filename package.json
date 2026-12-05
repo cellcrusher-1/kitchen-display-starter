@@ -1,0 +1,15 @@
+{
+  "name": "kitchen-display-starter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A kitchen wall display for an old iPad: clock, this week's calendar, weather and a timer, plus a read-only calendar connector for Claude.",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "license": "MIT"
+}

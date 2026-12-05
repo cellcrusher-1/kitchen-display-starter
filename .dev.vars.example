@@ -1,0 +1,3 @@
+# For testing on your own computer only (copy to .dev.vars, which is never committed).
+CALENDARS="Family = https://example.com/your-calendar.ics"
+MCP_KEY="make-up-a-long-random-key"

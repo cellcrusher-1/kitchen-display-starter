@@ -1,0 +1,18 @@
+{
+  // Cloudflare Worker settings. The only line you may want to change is
+  // TIMEZONE (your household's time zone, used by the Claude connector).
+  // Your calendar links and keys are NOT here: add them in Cloudflare as
+  // secrets named CALENDARS, ACCESS_KEY and MCP_KEY (see the guide).
+  "name": "kitchen-display",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/mcp/*"]
+  },
+  "vars": {
+    "TIMEZONE": "America/New_York"
+  },
+  "observability": { "enabled": true }
+}
