@@ -24,12 +24,15 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 22px/1.3 -appl
 .stale { margin-top: 8px; padding: 6px 12px; border: 2px solid var(--orange); color: var(--orange); border-radius: 8px; font-size: 20px; }
 
 /* the week: seven columns, today first */
-.wgrid { flex: 1; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-gap: 8px; min-height: 0; padding-top: 12px; }
+/* Each day column is held to the screen's height and scrolls by touch when a
+   day has more than fits, so a busy day is never cut off at the bottom edge.
+   The clock, weather and color key stay put. */
+.wgrid { flex: 1; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); grid-gap: 8px; min-height: 0; padding-top: 12px; }
 .wcol { display: flex; flex-direction: column; min-height: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 8px 6px; }
 .wcol.today { border: 3px solid var(--ink); }
 .wh { font-size: 21px; font-weight: 700; padding: 0 4px 4px; border-bottom: 1px solid var(--line); margin-bottom: 6px; }
 .wh small { display: block; font-size: 16px; font-weight: 400; color: var(--muted); }
-.wlist { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; min-height: 0; }
+.wlist { flex: 1; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; min-height: 0; }
 .ev { border-left: 6px solid var(--blue); background: rgba(255, 255, 255, .04); border-radius: 0 8px 8px 0; padding: 4px 6px; margin: 0 0 6px; }
 .ev.past { opacity: .45; }
 .ev.allday { background: rgba(255, 255, 255, .10); }

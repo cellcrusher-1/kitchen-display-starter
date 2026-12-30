@@ -80,7 +80,7 @@
       return '<span class="key"><i class="sw" style="background:' + esc(colors[i % colors.length]) + '"></i>' + esc(n) + "</span>";
     }).join("");
     if (data.none) legend = '<span class="key">No calendars yet. Add your calendar links to the Worker\'s CALENDARS secret.</span>';
-    $("#legend").innerHTML = legend + '<span class="muted">Tap Timer for a kitchen timer. Nothing else can be changed here.</span>';
+    $("#legend").innerHTML = legend + '<span class="muted">Swipe up on a day to see more. Tap Timer for a kitchen timer. Nothing else can be changed here.</span>';
     drawStale();
   }
 
@@ -219,12 +219,18 @@
   }
 
   /* ---------- the loop ---------- */
-  var lastDay = "", reloadedAt = Date.now();
+  var lastDay = "", reloadedAt = Date.now(), wasNight = false;
+  // Every day column back to its first event (after the night screen).
+  function scrollDaysToTop() {
+    var lists = document.querySelectorAll(".wlist");
+    for (var i = 0; i < lists.length; i++) lists[i].scrollTop = 0;
+  }
   function tick() {
     var now = new Date();
     $("#clock").textContent = time(now).replace(/ (AM|PM)$/, "");
     $("#date").textContent = WD[now.getDay()] + ", " + MON[now.getMonth()] + " " + now.getDate();
     var night = isNight(now) && Date.now() > wakeUntil && !timerOpen && !ringing;
+    if (night !== wasNight) { wasNight = night; scrollDaysToTop(); }
     $("#night").hidden = !night;
     if (night) $("#nclock").textContent = time(now);
     if (timerEnd && !ringing && Date.now() >= timerEnd) startRing();
